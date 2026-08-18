@@ -1,0 +1,14 @@
+services:
+  ipcompass:
+    build: .
+    ports:
+      - "8765:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ipcompass-data:/data
+    restart: unless-stopped
+
+volumes:
+  ipcompass-data:

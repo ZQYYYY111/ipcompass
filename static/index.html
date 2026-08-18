@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IPCompass · 知识产权智能服务台</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">IP</span>
+      <span><strong>IPCompass</strong><small>知识产权智能服务台</small></span>
+    </a>
+    <div class="status" id="system-status"><i></i><span>系统检测中</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">EVIDENCE-GROUNDED · TRACEABLE · SCENARIO-AWARE</p>
+      <h1>先检索证据，<br><em>再形成判断。</em></h1>
+      <p class="hero-copy">面向律师、创作者与企业的知识产权辅助系统。每条关键结论都回到可核验来源。</p>
+      <div class="metrics">
+        <div><b id="doc-count">—</b><span>知识文档</span></div>
+        <div><b>0.45</b><span>证据门槛</span></div>
+        <div><b>20 → 5</b><span>召回与重排</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="routes" aria-label="服务模块">
+        <button class="route active" data-route="" data-role="general">
+          <span class="route-no">00</span><span><b>智能调度</b><small>自动识别场景</small></span>
+        </button>
+        <button class="route" data-route="smart_search" data-role="lawyer">
+          <span class="route-no">01</span><span><b>IP 智能检索</b><small>法条 · 案例 · 文档</small></span>
+        </button>
+        <button class="route" data-route="copyright_guardian" data-role="creator">
+          <span class="route-no">02</span><span><b>版权卫士</b><small>风险初筛 · 维权指引</small></span>
+        </button>
+        <button class="route" data-route="ip_steward" data-role="enterprise">
+          <span class="route-no">03</span><span><b>IP 管家</b><small>资产 · 期限 · 合规</small></span>
+        </button>
+      </aside>
+
+      <div class="query-panel">
+        <div class="panel-head"><span>NEW REQUEST</span><button id="upload-trigger">＋ 导入知识</button></div>
+        <div class="suggestions">
+          <button>别人未经许可转载我的摄影作品，我该如何初步判断风险？</button>
+          <button>公司的商标快到期了，需要关注哪些时间节点？</button>
+          <button>发明、实用新型和外观设计的保护期限分别是什么？</button>
+        </div>
+        <form id="query-form">
+          <textarea id="query" required minlength="2" placeholder="描述你的知识产权问题，系统会先路由、检索并筛选证据……"></textarea>
+          <div class="compose-footer">
+            <span id="route-hint">AUTO · 自动调度</span>
+            <button class="submit" type="submit"><span>开始分析</span><i>↗</i></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="result hidden" id="result">
+      <div class="result-topline">
+        <div><span class="result-kicker">ANALYSIS OUTPUT</span><h2 id="result-title">分析结果</h2></div>
+        <div class="confidence" id="confidence">—</div>
+      </div>
+      <div class="uncertainty hidden" id="uncertainty"></div>
+      <div class="result-grid">
+        <article class="answer markdown" id="answer"></article>
+        <aside class="evidence"><div class="evidence-head"><h3>证据链</h3><span id="timing">—</span></div><div id="citations"></div></aside>
+      </div>
+      <details class="debug"><summary>查看工作流详情</summary><pre id="debug"></pre></details>
+    </section>
+  </main>
+
+  <dialog id="upload-dialog">
+    <form method="dialog" class="dialog-head"><div><span>PRIVATE KNOWLEDGE BASE</span><h2>导入私有知识</h2></div><button>×</button></form>
+    <p>支持 PDF、TXT、Markdown，单文件不超过 15 MB。扫描版 PDF 请先 OCR。</p>
+    <label class="dropzone"><input id="file" type="file" accept=".pdf,.txt,.md"><b>选择文件</b><span>文档仅保存在当前项目的数据目录</span></label>
+    <div class="upload-status" id="upload-status"></div>
+  </dialog>
+
+  <footer><span>IPCompass prototype / RAG workflow</span><span>仅用于信息检索与风险提示，不构成法律意见</span></footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
