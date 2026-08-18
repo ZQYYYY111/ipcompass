@@ -76,7 +76,11 @@ class PKULawAdapter:
             return {}
 
     def _normalize(self, payload: Any, source_type: str, limit: int) -> list[ExternalEvidence]:
+        if isinstance(payload, dict) and (payload.get("error") or payload.get("isError")):
+            return []
         value = payload.get("result", payload) if isinstance(payload, dict) else payload
+        if isinstance(value, dict) and value.get("isError"):
+            return []
         if isinstance(value, dict) and isinstance(value.get("content"), list):
             blocks = value["content"]
             texts = [block.get("text", "") for block in blocks if isinstance(block, dict) and block.get("type") == "text"]
